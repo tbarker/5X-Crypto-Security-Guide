@@ -350,6 +350,8 @@ Remember ENS names are public on-chain.
 
 Here you can see how to recover from anything short of the destruction of your city, or a large conspiracy against you by your friends and lawyers.
 
+If you are using [Bunker Mode](#bunker-mode), each wallet's current signer is the address at the index in your rotation log, not the first address. Use that index whenever a procedure below has you use a wallet. Rotate after every transaction as usual, including the one that replaces a signer. If you restore a **Guardian** wallet, rotate it afterwards.
+
 ### Single Wallet Loss
 
 If you lose a device, it's best to replace it if you don't know where it is. Extracting data from hardware wallets is extremely expensive, and hardware wallets themselves are fairly cheap anyway.
@@ -406,6 +408,15 @@ Avoid bringing all your signing wallets together in the same place.
 	3. Offsite
 2. Treat both Guardian wallets as a **Loss of Guardian** except you already have the friend.
 
+### Lost Rotation Log (Bunker Mode)
+
+The current signers are public on each Safe, so you can rebuild the log:
+
+1. Open the Safe for a **Holding** and list its current owners.
+2. For each owner, step through the addresses of the matching wallet until you find it.
+3. Write down the index in a new rotation log.
+4. Repeat for each **Holding**.
+
 ## Variants
 
 ### Bitcoin only
@@ -441,6 +452,8 @@ You can simply wipe all the hardware wallets after setup. Although in this case 
 ### Bunker Mode
 
 Some researchers, [Justin Drake](https://defiprime.com/drake-cryptographic-risk-warning) among them, worry that a future quantum computer could work out an ECDSA private key from its public key. An Ethereum address is only a hash of the public key, so an address that has never signed anything keeps its public key hidden. "Bunker Mode" means never leaving a public key exposed. There is a [proof of concept](https://github.com/bauti-defi/bunker-safe-poc) applying the idea to a Safe with single-use keys.
+
+![Soldier in a bunker](images/bunker.jpg)
 
 The standard setup exposes every key. Step 13 signs with all five wallets to get from 5/5 to 3/5, and every normal transaction exposes the three that signed. Bunker Mode changes the setup like this:
 
