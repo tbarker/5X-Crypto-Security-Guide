@@ -450,15 +450,10 @@ The standard setup exposes every key. Step 13 signs with all five wallets to get
 	2. Build one batched transaction that makes the transfer and replaces each of the three signers with its new address.
 	3. Sign with the three wallets and execute.
 	4. Update your rotation log.
-3. Never use a signer address for anything else. That includes paying gas (use a throwaway account to execute) and using the address on any other chain, because the same key works on every EVM chain.
 
 Because of BIP39, each wallet can derive unlimited addresses, so you never run out of keys. You just need to know which one each wallet is up to. This is a lot of work, so keep a rotation log in your notebook. For each **Holding**, record the wallet, the current address index and the date. Note where it is in your Letter of Wishes. If the log is ever lost, the current signers are public on the Safe. Compare them with the addresses each wallet derives.
 
-Things to be careful about:
-- Your public keys are still visible from the moment you broadcast until the transaction is included. Bunker Mode narrows the window, but doesn't close it.
-- A typo in a passphrase gives you a valid but different wallet. Rotate a signer to an address from the wrong wallet and that signer is lost. Check each new address before you rotate to it. The other two signers can replace a lost one, so it isn't fatal.
-- **Guardian** wallets stay hidden until you use them. If you restore one, rotate it afterwards.
-- It protects against a break in ECDSA, not against theft of your seed phrases.
+**Guardian** wallets stay hidden until you use them. If you restore one, rotate it afterwards.
 
 ## Further Reading
 
