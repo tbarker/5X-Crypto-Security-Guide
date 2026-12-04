@@ -438,6 +438,28 @@ If you really want to be the only person with access to your assets, you only ne
 
 You can simply wipe all the hardware wallets after setup. Although in this case it might be better to use a [Shamir Secret Sharing scheme](https://cryptotag.io/blog/shamirs-secret-sharing-backup/), which creates multiple key fragments that can later be recombined, as you are only planning to access the assets once.
 
+### Bunker Mode
+
+Some researchers, [Justin Drake](https://defiprime.com/drake-cryptographic-risk-warning) among them, worry that a future quantum computer could work out an ECDSA private key from its public key. An Ethereum address is only a hash of the public key, so an address that has never signed anything keeps its public key hidden. "Bunker Mode" means never leaving a public key exposed. There is a [proof of concept](https://github.com/bauti-defi/bunker-safe-poc) applying the idea to a Safe with single-use keys.
+
+The standard setup exposes every key. Step 13 signs with all five wallets to get from 5/5 to 3/5, and every normal transaction exposes the three that signed. Bunker Mode changes the setup like this:
+
+1. In step 13, create the Safe as 3/5 straight away. Skip the 5/5 step. To prove all five wallets work, build a throwaway 5/5 Safe from spare address indexes on each wallet, sign with all five, then never use those addresses again.
+2. After every transaction, rotate the three wallets that signed. Do it in the same batched transaction as the transfer, so the exposed keys stop being owners as soon as it lands:
+	1. Take the next unused address from each of the three signing wallets.
+	2. Build one batched transaction that makes the transfer and replaces each of the three signers with its new address.
+	3. Sign with the three wallets and execute.
+	4. Update your rotation log.
+3. Never use a signer address for anything else. That includes paying gas (use a throwaway account to execute) and using the address on any other chain, because the same key works on every EVM chain.
+
+Because of BIP39, each wallet can derive unlimited addresses, so you never run out of keys. You just need to know which one each wallet is up to. This is a lot of work, so keep a rotation log in your notebook. For each **Holding**, record the wallet, the current address index and the date. Note where it is in your Letter of Wishes. If the log is ever lost, the current signers are public on the Safe. Compare them with the addresses each wallet derives.
+
+Things to be careful about:
+- Your public keys are still visible from the moment you broadcast until the transaction is included. Bunker Mode narrows the window, but doesn't close it.
+- A typo in a passphrase gives you a valid but different wallet. Rotate a signer to an address from the wrong wallet and that signer is lost. Check each new address before you rotate to it. The other two signers can replace a lost one, so it isn't fatal.
+- **Guardian** wallets stay hidden until you use them. If you restore one, rotate it afterwards.
+- It protects against a break in ECDSA, not against theft of your seed phrases.
+
 ## Further Reading
 
 - [10x Bitcoin Security Guide](https://btcguide.github.io) – The inspiration for this guide; covers multisig setup in depth.
