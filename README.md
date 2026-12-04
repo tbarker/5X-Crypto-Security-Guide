@@ -279,16 +279,28 @@ Every time you create a seed phrase, stamp it into a backup plate.
 
 As previously mentioned, I'm presuming we are using the Keystone with Dice Mode as our **Personal** wallet. If using AirGap Vault, adjust accordingly.
 
+Your 5 seed phrases come from 3 different devices and 4 different entropy sources. A multisig needs 3 of 5 keys, so no single device or entropy source should ever produce 3 of them. Each produces at most 2:
+
+| Wallet | Device | Entropy source |
+|--------|--------|----------------|
+| **Personal** | Keystone | Dice (Keystone Dice Mode) |
+| **Guardian** A | Keystone | Keystone's own seed generation |
+| **Guardian** B | Trezor | Trezor's own seed generation |
+| **Offsite** | Trezor | Trezor's own seed generation |
+| **Home** | OneKey | OneKey's own seed generation |
+
+Wiping a device does not remove a compromise, so the limit applies to each device, not each setup.
+
 1. Pick your two passphrases
 2. Include your **Static** passphrase in a Letter of Wishes alongside your Will.
 3. Include your **Static** passphrase in a Letter of Instruction for your Power of Attorney.
 4. Mark the iOS device as **Home**, and the Android Tablet as **Offsite**. Use them *only* with their associated location's hardware wallet from now on.
-5. Set up Keystone wallet using **Personal** passphrase.
+5. Use [Keystone Dice Mode](https://guide.keyst.one/docs/dice-roll) and the **Personal** passphrase to set up your Keystone wallet.
 6. Epoxy a keychain with the small toy and AirTag to the Keystone.
-7. Use [Keystone Dice Mode](https://guide.keyst.one/docs/dice-roll) and **Static** passphrase to set up a second Keystone wallet, called **Guardian** A.
-8. Use Keystone Dice Mode and the **Static** passphrase to set up a third Keystone wallet, called **Guardian** B.
-9. Set up Trezor as your **Offsite** wallet.
-10. Set up OneKey as your **Home** wallet.
+7. Use the Keystone's normal seed generation (not Dice Mode) and the **Static** passphrase to set up a second Keystone wallet, called **Guardian** A.
+8. Use the Trezor's normal seed generation and the **Static** passphrase to set up a wallet called **Guardian** B. Stamp its backup plate, then wipe the Trezor.
+9. Set up the Trezor again, with a new seed phrase, as your **Offsite** wallet using the **Static** passphrase.
+10. Set up OneKey as your **Home** wallet using the **Static** passphrase.
 11. On your Android Tablet:
 	1. Install [Rabby Wallet](https://rabby.io)
 12. On your iOS:
@@ -300,7 +312,7 @@ As previously mentioned, I'm presuming we are using the Keystone with Dice Mode 
 	3. Use one of the wallets to create a 5/5 [Safe Vault multisig](https://safe.global/).
 	4. Record the address of the multisig, and add it to all the address books in your other devices.
 	5. Reconfigure the Safe Vault for this holding to a 3/5 multisig. This will force you sign with all the wallets, so you know that they work.
-14. **Wipe the two Guardian seedphrases/wallets from your Keystone.** (Keep the **Personal** one.)
+14. **Wipe the Guardian A wallet from your Keystone.** (Keep the **Personal** one.)
 15. You can now bag each of your backup plates in a tamper-proof bag. They'll have serial numbers on the seals — write them down in the notebook.
 16. Put the backup plate for your **Personal** in your **Home Safe.**
 17. Attach your **Home** wallet, e.g., the OneKey, to a desk using the chain, preferably out of sight in a **Desk Safe** of some sort.
