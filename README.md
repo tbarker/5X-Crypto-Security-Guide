@@ -411,7 +411,6 @@ Avoid bringing all your signing wallets together in the same place.
 1. Open the Safe for a **Holding** and list its current owners.
 3. Write down the index in a new rotation log.
 4. Repeat for each **Holding**.
-
 ## Variants
 
 ### Bitcoin only
