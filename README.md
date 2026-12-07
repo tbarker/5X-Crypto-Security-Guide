@@ -279,7 +279,7 @@ Every time you create a seed phrase, stamp it into a backup plate.
 
 As previously mentioned, I'm presuming we are using the Keystone with Dice Mode as our **Personal** wallet. If using AirGap Vault, adjust accordingly.
 
-Your 5 seed phrases come from 3 different devices and 4 different entropy sources. A multisig needs 3 of 5 keys, so no single device or entropy source should ever produce 3 of them. Each produces at most 2:
+We have now that seen attacks on h/ware wallets with spy implants and multiple catastrophic entropy failures. So your 5 seed phrases should from 3 different devices and 4 different entropy sources.
 
 | Wallet | Device | Entropy source |
 |--------|--------|----------------|
