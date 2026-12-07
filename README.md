@@ -289,7 +289,6 @@ We have now that seen attacks on h/ware wallets with spy implants and multiple c
 | **Offsite** | Trezor | Trezor's own seed generation |
 | **Home** | OneKey | OneKey's own seed generation |
 
-Wiping a device does not remove a compromise, so the limit applies to each device, not each setup.
 
 1. Pick your two passphrases
 2. Include your **Static** passphrase in a Letter of Wishes alongside your Will.
