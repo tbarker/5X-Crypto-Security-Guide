@@ -409,7 +409,6 @@ Avoid bringing all your signing wallets together in the same place.
 2. Treat both Guardian wallets as a **Loss of Guardian** except you already have the friend.
 
 1. Open the Safe for a **Holding** and list its current owners.
-2. For each owner, step through the addresses of the matching wallet until you find it.
 3. Write down the index in a new rotation log.
 4. Repeat for each **Holding**.
 
