@@ -408,7 +408,6 @@ Avoid bringing all your signing wallets together in the same place.
 	3. Offsite
 2. Treat both Guardian wallets as a **Loss of Guardian** except you already have the friend.
 
-### Lost Rotation Log (Bunker Mode)
 
 The current signers are public on each Safe, so you can rebuild the log:
 
