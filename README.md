@@ -408,7 +408,6 @@ Avoid bringing all your signing wallets together in the same place.
 	3. Offsite
 2. Treat both Guardian wallets as a **Loss of Guardian** except you already have the friend.
 
-1. Open the Safe for a **Holding** and list its current owners.
 ## Variants
 
 ### Bitcoin only
