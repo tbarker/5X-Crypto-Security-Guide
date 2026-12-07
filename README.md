@@ -408,7 +408,6 @@ Avoid bringing all your signing wallets together in the same place.
 	3. Offsite
 2. Treat both Guardian wallets as a **Loss of Guardian** except you already have the friend.
 
-The current signers are public on each Safe, so you can rebuild the log:
 
 1. Open the Safe for a **Holding** and list its current owners.
 2. For each owner, step through the addresses of the matching wallet until you find it.
