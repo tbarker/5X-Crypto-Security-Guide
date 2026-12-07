@@ -459,7 +459,7 @@ The standard setup exposes every key. Step 13 signs with all five wallets to get
 	3. Sign with the three wallets and execute.
 	4. Update your rotation log.
 
-Because of BIP39, each wallet can derive unlimited addresses, so you never run out of keys. You just need to know which one each wallet is up to. This is a lot of work, so keep a rotation log in your notebook. For each **Holding**, record the wallet, the current address index and the date. Note where it is in your Letter of Wishes. If the log is ever lost, the current signers are public on the Safe. Compare them with the addresses each wallet derives.
+For each **Holding**, record the wallet, the current address index and the date. If the log is ever lost, the current signers are public on the Safe. Compare them with the addresses each wallet derives.
 
 **Guardian** wallets stay hidden until you use them. If you restore one, rotate it afterwards.
 
